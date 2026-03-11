@@ -1,0 +1,57 @@
+name: CessionRadar — Scan Quotidien LinkedIn
+
+on:
+  schedule:
+    # Chaque jour à 08h00 UTC (10h00 Paris)
+    - cron: "0 8 * * *"
+  workflow_dispatch:  # Permet de lancer manuellement depuis GitHub
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      # ── 1. Récupérer le code ──
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # ── 2. Installer Python ──
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      # ── 3. Installer les dépendances ──
+      - name: Install dependencies
+        run: |
+          pip install playwright groq gspread google-auth
+          playwright install chromium
+          playwright install-deps chromium
+
+      # ── 4. Lancer le scraper ──
+      - name: Run LinkedIn scraper
+        env:
+          LINKEDIN_EMAIL:    ${{ secrets.LINKEDIN_EMAIL }}
+          LINKEDIN_PASSWORD: ${{ secrets.LINKEDIN_PASSWORD }}
+          GROQ_API_KEY:      ${{ secrets.GROQ_API_KEY }}
+          GOOGLE_CREDS_JSON: ${{ secrets.GOOGLE_CREDS_JSON }}
+          SHEET_ID:          ${{ secrets.SHEET_ID }}
+        run: python scripts/scraper.py
+
+      # ── 5. Regénérer le dashboard ──
+      - name: Generate dashboard JSON
+        env:
+          GOOGLE_CREDS_JSON: ${{ secrets.GOOGLE_CREDS_JSON }}
+          SHEET_ID:          ${{ secrets.SHEET_ID }}
+        run: python scripts/export_json.py
+
+      # ── 6. Commit du JSON mis à jour → déclenche GitHub Pages ──
+      - name: Commit & push updated data
+        run: |
+          git config user.name  "CessionRadar Bot"
+          git config user.email "bot@cession-radar.local"
+          git add docs/leads.json
+          git diff --staged --quiet || git commit -m "🤖 Mise à jour leads — $(date +'%Y-%m-%d %H:%M')"
+          git push

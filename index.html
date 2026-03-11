@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CessionRadar — Opportunités Francophonie</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090c;--s1:#111116;--s2:#18181f;--bd:#1f1f2a;--gold:#c9a84c;--gl:#e4c57a;--gd:rgba(201,168,76,.12);--tx:#e8e6e0;--tm:#5c5f6e;--td:#9097a8;--gr:#34d399;--re:#f87171;--bl:#60a5fa}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:-150px;left:50%;transform:translateX(-50%);width:700px;height:350px;background:radial-gradient(ellipse,rgba(201,168,76,.06) 0,transparent 70%);pointer-events:none;z-index:0}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:100;background:rgba(9,9,12,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd)}
+.hi{max-width:1360px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.logo-mark{width:30px;height:30px;background:linear-gradient(135deg,var(--gold),#7a5a18);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.logo-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--tx)}
+.logo-name span{color:var(--gold)}
+.hbadge{display:flex;align-items:center;gap:.45rem;font-size:.7rem;font-family:'DM Mono',monospace;color:var(--tm);background:var(--s1);border:1px solid var(--bd);padding:.35rem .8rem;border-radius:999px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gr);animation:blink 2.2s infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(52,211,153,.5)}60%{box-shadow:0 0 0 5px rgba(52,211,153,0)}}
+
+/* CONTAINER */
+.wrap{max-width:1360px;margin:0 auto;padding:1.5rem;position:relative;z-index:1}
+
+/* HERO */
+.hero-head{margin-bottom:1.5rem}
+.hero-head h1{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;line-height:1.2;margin-bottom:.3rem}
+.hero-head h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:.82rem;color:var(--tm)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.875rem;margin-bottom:1.75rem}
+.sc{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:1.1rem 1.25rem;position:relative;overflow:hidden;transition:border-color .2s}
+.sc:hover{border-color:rgba(201,168,76,.3)}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s}
+.sc:hover::before{opacity:1}
+.sl{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--tm);margin-bottom:.4rem}
+.sv{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:700;line-height:1;color:var(--tx);margin-bottom:.2rem}
+.sc2{font-size:.7rem;color:var(--gr)}
+
+/* CONTROLS */
+.controls{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;flex-wrap:wrap}
+.sw{position:relative;flex:1;min-width:240px}
+.sw svg{position:absolute;left:.875rem;top:50%;transform:translateY(-50%);color:var(--tm)}
+.si{width:100%;background:var(--s1);border:1px solid var(--bd);color:var(--tx);padding:.55rem 1rem .55rem 2.5rem;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:.825rem;outline:none;transition:border-color .2s}
+.si:focus{border-color:rgba(201,168,76,.45)}
+.si::placeholder{color:var(--tm)}
+.filters{display:flex;gap:.4rem;flex-wrap:wrap}
+.fb{background:var(--s1);border:1px solid var(--bd);color:var(--td);padding:.4rem .875rem;border-radius:7px;font-size:.75rem;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s;white-space:nowrap}
+.fb.active{background:var(--gd);border-color:var(--gold);color:var(--gl)}
+.fb:hover:not(.active){border-color:rgba(201,168,76,.3);color:var(--tx)}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:1fr 280px;gap:1.25rem;align-items:start}
+.sidebar{position:sticky;top:72px;display:flex;flex-direction:column;gap:.875rem}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:1rem}
+
+/* CARD */
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:15px;overflow:hidden;transition:all .22s;cursor:pointer;animation:fu .45s ease backwards;position:relative}
+.card:hover{border-color:rgba(201,168,76,.38);transform:translateY(-2px);box-shadow:0 10px 36px rgba(0,0,0,.45),0 0 0 1px rgba(201,168,76,.08)}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.new-tag{position:absolute;top:10px;right:10px;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.28);color:#fca5a5;font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:.18rem .45rem;border-radius:5px}
+
+.ch{padding:1.1rem 1.25rem .9rem;display:flex;align-items:flex-start;gap:.875rem;border-bottom:1px solid var(--bd)}
+.av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#1a1d2a,#252838);border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gold);flex-shrink:0}
+.pi{flex:1;min-width:0}
+.pn{font-weight:600;font-size:.875rem;color:var(--tx);margin-bottom:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt{font-size:.72rem;color:var(--tm);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.badges{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem}
+.bg{display:inline-flex;align-items:center;gap:.25rem;font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;padding:.2rem .5rem;border-radius:5px;white-space:nowrap}
+.bg-s{background:rgba(96,165,250,.09);color:#93c5fd;border:1px solid rgba(96,165,250,.18)}
+.bg-c{background:rgba(52,211,153,.07);color:#6ee7b7;border:1px solid rgba(52,211,153,.14)}
+.bg-h{background:rgba(248,113,113,.09);color:#fca5a5;border:1px solid rgba(248,113,113,.18)}
+
+.cp{padding:.875rem 1.25rem;border-bottom:1px solid var(--bd)}
+.post-lbl{font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--tm);margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+.li-box{width:13px;height:13px;background:#0077b5;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:8px;color:#fff;font-weight:700;font-family:sans-serif}
+.post-date{margin-left:auto;font-family:'DM Mono',monospace;font-size:.6rem;color:var(--tm)}
+.post-text{font-size:.775rem;color:var(--td);line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-style:italic;padding-left:.625rem;border-left:2px solid var(--gd)}
+.post-text .hl{color:var(--gl);font-style:normal;font-weight:500}
+
+.cf{padding:.8rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
+.cfa{display:flex;gap:.4rem}
+.ab{background:var(--s2);border:1px solid var(--bd);color:var(--td);padding:.35rem .8rem;border-radius:6px;font-size:.7rem;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.ab:hover{border-color:rgba(201,168,76,.35);color:var(--gl)}
+.ab.p{background:var(--gd);border-color:rgba(201,168,76,.28);color:var(--gl)}
+.ab.p:hover{background:rgba(201,168,76,.18)}
+.sw2{display:flex;align-items:center;gap:.4rem}
+.sl2{font-size:.6rem;color:var(--tm);text-transform:uppercase;letter-spacing:.07em}
+.sbar{width:56px;height:3px;background:var(--s2);border-radius:2px;overflow:hidden}
+.sfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gl));border-radius:2px}
+.snum{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--gold)}
+
+/* PANEL */
+.panel{background:var(--s1);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.pt2{padding:.875rem 1.1rem;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--tm);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.pt2 span{color:var(--gold);font-family:'DM Mono',monospace;font-size:.62rem}
+
+.log{padding:.875rem 1.1rem;display:flex;flex-direction:column;gap:.625rem}
+.le{display:flex;gap:.6rem;align-items:flex-start}
+.lt{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--tm);min-width:40px;margin-top:1px}
+.lm{font-size:.7rem;color:var(--td);line-height:1.4}
+.lm strong{color:var(--tx);font-weight:500}
+.lm .g{color:var(--gold)}.lm .gr{color:var(--gr)}
+
+.clist{padding:.75rem 1.1rem;display:flex;flex-direction:column;gap:.45rem}
+.cr{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.cn{font-size:.75rem;color:var(--td);display:flex;align-items:center;gap:.4rem;min-width:85px}
+.cbw{flex:1;height:3px;background:var(--s2);border-radius:2px;overflow:hidden}
+.cbf{height:100%;background:linear-gradient(90deg,var(--gold),var(--gl));border-radius:2px}
+.cc{font-size:.65rem;font-family:'DM Mono',monospace;color:var(--tm);min-width:18px;text-align:right}
+
+.tags{padding:.875rem 1.1rem;display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{font-size:.67rem;padding:.22rem .55rem;border-radius:5px;background:var(--s2);border:1px solid var(--bd);color:var(--tm)}
+.tag.hot{background:var(--gd);border-color:rgba(201,168,76,.22);color:var(--gl)}
+
+/* LOADING / EMPTY */
+.loader{text-align:center;padding:3rem;color:var(--tm)}
+.spinner{display:inline-block;width:20px;height:20px;border:2px solid rgba(201,168,76,.2);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:.5rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Urgency */
+.urg-h{color:#fca5a5}.urg-m{color:var(--gold)}.urg-f{color:var(--td)}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--s1)}
+::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(201,168,76,.3)}
+
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hi">
+    <a class="logo" href="#">
+      <div class="logo-mark">📡</div>
+      <div class="logo-name">Cession<span>Radar</span></div>
+    </a>
+    <div class="hbadge">
+      <div class="dot"></div>
+      <span id="lastScan">Chargement…</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero-head">
+    <h1>Opportunités de <em>cession</em> détectées</h1>
+    <p class="hero-sub">Veille automatique LinkedIn · Francophonie · Mise à jour quotidienne via GitHub Actions</p>
+  </div>
+
+  <div class="stats">
+    <div class="sc"><div class="sl">Leads total</div><div class="sv" id="statTotal">—</div><div class="sc2">Tous secteurs confondus</div></div>
+    <div class="sc"><div class="sl">Score élevé ≥ 80</div><div class="sv" id="statHigh">—</div><div class="sc2">Haute pertinence</div></div>
+    <div class="sc"><div class="sl">Urgence haute</div><div class="sv" id="statUrgent">—</div><div class="sc2">Action recommandée</div></div>
+    <div class="sc"><div class="sl">Dernière mise à jour</div><div class="sv" id="statDate" style="font-size:1.1rem">—</div><div class="sc2">Automatique quotidien</div></div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="controls">
+        <div class="sw">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input class="si" type="text" placeholder="Rechercher nom, secteur, pays, entreprise…" oninput="filterCards(this.value)">
+        </div>
+        <div class="filters">
+          <button class="fb active" onclick="setFilter(this,'tous')">Tous</button>
+          <button class="fb" onclick="setFilter(this,'france')">🇫🇷 France</button>
+          <button class="fb" onclick="setFilter(this,'belgique')">🇧🇪 Belgique</button>
+          <button class="fb" onclick="setFilter(this,'canada')">🇨🇦 Canada</button>
+          <button class="fb" onclick="setFilter(this,'suisse')">🇨🇭 Suisse</button>
+          <button class="fb" onclick="setFilter(this,'afrique')">🌍 Afrique</button>
+        </div>
+      </div>
+      <div class="grid" id="grid">
+        <div class="loader"><span class="spinner"></span> Chargement des leads…</div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="panel">
+        <div class="pt2">Répartition géo <span id="geoTotal">0 leads</span></div>
+        <div class="clist" id="geoList"></div>
+      </div>
+      <div class="panel">
+        <div class="pt2">Secteurs détectés</div>
+        <div class="clist" id="sectorList"></div>
+      </div>
+      <div class="panel">
+        <div class="pt2">Mots-clés surveillés</div>
+        <div class="tags">
+          <span class="tag hot">"cession d'entreprise"</span>
+          <span class="tag hot">"cherche repreneur"</span>
+          <span class="tag">"vendre mon entreprise"</span>
+          <span class="tag">"transmission PME"</span>
+          <span class="tag">"à céder"</span>
+          <span class="tag">"départ retraite"</span>
+          <span class="tag">"rachat d'entreprise"</span>
+          <span class="tag">"prise de participation"</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let ALL_LEADS = [];
+let currentFilter = 'tous';
+let currentSearch = '';
+
+// ── Normaliser le pays en clé filtre ──
+function normalizeCountry(pays = '') {
+  const p = pays.toLowerCase();
+  if (p.includes('france')) return 'france';
+  if (p.includes('belg'))   return 'belgique';
+  if (p.includes('canada') || p.includes('québec') || p.includes('quebec')) return 'canada';
+  if (p.includes('suisse') || p.includes('swiss')) return 'suisse';
+  if (['sénégal','maroc','côte','cameroun','tunisie','algérie','mali','burkina','togo'].some(c => p.includes(c))) return 'afrique';
+  return 'autres';
+}
+
+function countryFlag(pays = '') {
+  const p = pays.toLowerCase();
+  if (p.includes('france'))  return '🇫🇷';
+  if (p.includes('belg'))    return '🇧🇪';
+  if (p.includes('canada'))  return '🇨🇦';
+  if (p.includes('québec'))  return '🇨🇦';
+  if (p.includes('suisse'))  return '🇨🇭';
+  if (p.includes('sénégal')) return '🇸🇳';
+  if (p.includes('maroc'))   return '🇲🇦';
+  if (p.includes('tunisie')) return '🇹🇳';
+  return '🌍';
+}
+
+function initials(name = '') {
+  return name.split(' ').filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase() || '?';
+}
+
+function urgColor(u = '') {
+  if (u === 'haute')  return 'urg-h';
+  if (u === 'moyenne') return 'urg-m';
+  return 'urg-f';
+}
+
+function highlightKeywords(text = '') {
+  const kws = ['cession','céder','repreneur','vendre','vente','transmission','acquisition','rachat','participation'];
+  let t = text;
+  kws.forEach(k => {
+    const re = new RegExp(`(${k}[a-z]*)`, 'gi');
+    t = t.replace(re, `<span class="hl">$1</span>`);
+  });
+  return t;
+}
+
+function renderCard(l, idx) {
+  const cc = normalizeCountry(l.pays);
+  const flag = countryFlag(l.pays);
+  const isNew = isRecent(l.date_detect);
+  const scoreW = Math.max(5, Math.min(100, parseInt(l.score) || 0));
+
+  return `<div class="card" data-country="${cc}" data-search="${(l.nom+l.entreprise+l.secteur+l.pays).toLowerCase()}" style="animation-delay:${idx*0.06}s">
+    ${isNew ? '<span class="new-tag">Nouveau</span>' : ''}
+    <div class="ch">
+      <div class="av">${initials(l.nom)}</div>
+      <div class="pi">
+        <div class="pn">${escHtml(l.nom || 'Inconnu')}</div>
+        <div class="pt">${escHtml(l.titre || '')}</div>
+      </div>
+      <div class="badges">
+        ${l.secteur ? `<span class="bg bg-s">${escHtml(l.secteur)}</span>` : ''}
+        <span class="bg bg-c">${flag} ${escHtml(l.pays || '?')}</span>
+        ${l.urgence === 'haute' ? '<span class="bg bg-h">🔥 Urgent</span>' : ''}
+      </div>
+    </div>
+    <div class="cp">
+      <div class="post-lbl">
+        <span class="li-box">in</span> Post LinkedIn
+        <span class="post-date">${formatDate(l.date_detect)}</span>
+      </div>
+      <div class="post-text">"${highlightKeywords(escHtml((l.post || '').substring(0,280)))}"</div>
+    </div>
+    <div class="cf">
+      <div class="cfa">
+        <a class="ab p" href="${escHtml(l.url_profil || '#')}" target="_blank" rel="noopener">Voir profil →</a>
+      </div>
+      <div class="sw2">
+        <span class="sl2">Score</span>
+        <div class="sbar"><div class="sfill" style="width:${scoreW}%"></div></div>
+        <span class="snum">${l.score}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function escHtml(s = '') {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function isRecent(dateStr = '') {
+  if (!dateStr) return false;
+  try {
+    const d = new Date(dateStr);
+    return (Date.now() - d.getTime()) < 24*3600*1000;
+  } catch { return false; }
+}
+
+function formatDate(dateStr = '') {
+  if (!dateStr) return '';
+  try {
+    const d = new Date(dateStr);
+    const diff = Math.floor((Date.now() - d.getTime()) / 60000);
+    if (diff < 60)  return `Il y a ${diff}min`;
+    if (diff < 1440) return `Il y a ${Math.floor(diff/60)}h`;
+    return `Il y a ${Math.floor(diff/1440)}j`;
+  } catch { return dateStr; }
+}
+
+function renderCards(leads) {
+  const grid = document.getElementById('grid');
+  if (!leads.length) {
+    grid.innerHTML = '<div class="loader" style="grid-column:1/-1">Aucun lead correspondant.</div>';
+    return;
+  }
+  grid.innerHTML = leads.map((l, i) => renderCard(l, i)).join('');
+}
+
+function renderSidebar(leads) {
+  // Geo
+  const geo = {};
+  leads.forEach(l => {
+    const c = normalizeCountry(l.pays);
+    const label = l.pays || 'Inconnu';
+    if (!geo[c]) geo[c] = { label, flag: countryFlag(l.pays), count: 0 };
+    geo[c].count++;
+  });
+  const maxGeo = Math.max(...Object.values(geo).map(g => g.count), 1);
+  document.getElementById('geoTotal').textContent = leads.length + ' leads';
+  document.getElementById('geoList').innerHTML = Object.values(geo)
+    .sort((a,b) => b.count - a.count).slice(0,6)
+    .map(g => `<div class="cr">
+      <span class="cn">${g.flag} ${escHtml(g.label)}</span>
+      <div class="cbw"><div class="cbf" style="width:${Math.round(g.count/maxGeo*100)}%"></div></div>
+      <span class="cc">${g.count}</span>
+    </div>`).join('');
+
+  // Sectors
+  const sec = {};
+  leads.forEach(l => { if (l.secteur) sec[l.secteur] = (sec[l.secteur]||0)+1; });
+  const maxSec = Math.max(...Object.values(sec), 1);
+  document.getElementById('sectorList').innerHTML = Object.entries(sec)
+    .sort((a,b) => b[1]-a[1]).slice(0,6)
+    .map(([s,c]) => `<div class="cr">
+      <span class="cn" style="min-width:100px">${escHtml(s)}</span>
+      <div class="cbw"><div class="cbf" style="width:${Math.round(c/maxSec*100)}%"></div></div>
+      <span class="cc">${c}</span>
+    </div>`).join('');
+}
+
+function applyFilters() {
+  const filtered = ALL_LEADS.filter(l => {
+    const cc = normalizeCountry(l.pays);
+    const matchC = currentFilter === 'tous' || cc === currentFilter;
+    const matchS = !currentSearch || (l.nom+l.entreprise+l.secteur+l.pays+l.post).toLowerCase().includes(currentSearch);
+    return matchC && matchS;
+  });
+  renderCards(filtered);
+}
+
+function filterCards(v) { currentSearch = v.toLowerCase(); applyFilters(); }
+function setFilter(btn, f) {
+  document.querySelectorAll('.fb').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = f;
+  applyFilters();
+}
+
+// ── Load data ──
+async function loadData() {
+  try {
+    // En prod : fetch leads.json (GitHub Pages)
+    // En démo : utilise les données statiques ci-dessous
+    let data;
+    try {
+      const res = await fetch('leads.json?t=' + Date.now());
+      if (!res.ok) throw new Error('no file');
+      data = await res.json();
+    } catch {
+      // Données de démo si pas de leads.json
+      data = DEMO_DATA;
+    }
+
+    ALL_LEADS = data.leads || [];
+
+    // Stats
+    document.getElementById('statTotal').textContent = ALL_LEADS.length;
+    document.getElementById('statHigh').textContent = ALL_LEADS.filter(l => parseInt(l.score) >= 80).length;
+    document.getElementById('statUrgent').textContent = ALL_LEADS.filter(l => l.urgence === 'haute').length;
+    const dt = data.generated_at ? new Date(data.generated_at) : new Date();
+    document.getElementById('statDate').textContent = dt.toLocaleDateString('fr-FR', {day:'2-digit',month:'short'});
+    document.getElementById('lastScan').textContent = 'Scan · ' + dt.toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit'});
+
+    renderCards(ALL_LEADS);
+    renderSidebar(ALL_LEADS);
+  } catch(e) {
+    document.getElementById('grid').innerHTML = '<div class="loader">Erreur de chargement. Vérifiez leads.json.</div>';
+    console.error(e);
+  }
+}
+
+// Données de démo (utilisées si leads.json n'existe pas encore)
+const DEMO_DATA = {
+  generated_at: new Date().toISOString(),
+  leads: [
+    {nom:"Marie-France Lecomte",titre:"PDG · Fondatrice chez Groupe Lecomte Services",entreprise:"Groupe Lecomte",pays:"France",secteur:"Services B2B",score:"94",type:"cession_totale",urgence:"haute",resume:"Cherche repreneur après 20 ans à la tête de l'entreprise",post:"Après 20 ans à la tête de mon entreprise, je cherche activement un repreneur sérieux pour assurer la continuité de ce que nous avons bâti.",url_profil:"https://linkedin.com",date_detect:new Date().toISOString()},
+    {nom:"Philippe Durand",titre:"Dirigeant · Durand Menuiserie & Agencement",entreprise:"Durand Menuiserie",pays:"Belgique",secteur:"Artisanat / BTP",score:"88",type:"retraite",urgence:"moyenne",resume:"Départ retraite dans 18 mois, cède atelier menuiserie",post:"Départ à la retraite prévu dans 18 mois. Je souhaite céder mon atelier de menuiserie, carnet de commandes plein, clientèle fidèle.",url_profil:"https://linkedin.com",date_detect:new Date(Date.now()-3600000*4).toISOString()},
+    {nom:"Sophie Côté",titre:"Co-fondatrice · NutriFresh Canada",entreprise:"NutriFresh Canada",pays:"Canada",secteur:"Agroalimentaire",score:"91",type:"participation",urgence:"haute",resume:"Ouverts à prise de participation majoritaire ou acquisition totale",post:"NutriFresh est ouverte à une prise de participation majoritaire ou une acquisition totale. Chiffre d'affaires en croissance de 22% cette année.",url_profil:"https://linkedin.com",date_detect:new Date(Date.now()-3600000*24).toISOString()},
+    {nom:"Thomas Berger",titre:"Fondateur · AlphaLogistik SA",entreprise:"AlphaLogistik SA",pays:"Suisse",secteur:"Logistique",score:"85",type:"cession_totale",urgence:"moyenne",resume:"Vend société logistique pour projet familial à l'étranger",post:"Suite à un projet familial à l'étranger, je mets en vente ma société de logistique. Flotte propre, contrats long terme avec 3 grands comptes.",url_profil:"https://linkedin.com",date_detect:new Date(Date.now()-3600000*48).toISOString()},
+    {nom:"Aminata Konaté",titre:"CEO · TechHub Dakar",entreprise:"TechHub Dakar",pays:"Sénégal",secteur:"Tech / Digital",score:"79",type:"repreneur",urgence:"faible",resume:"Recherche investisseur stratégique pour expansion Afrique de l'Ouest",post:"TechHub Dakar, première école de code du Sénégal, recherche un investisseur stratégique ou repreneur pour accélérer son expansion.",url_profil:"https://linkedin.com",date_detect:new Date(Date.now()-3600000*72).toISOString()},
+    {nom:"Laurent Marchetti",titre:"Gérant · Clinique Marchetti",entreprise:"Clinique Marchetti",pays:"France",secteur:"Santé / Médical",score:"87",type:"cession_totale",urgence:"moyenne",resume:"Transmet clinique kinésithérapie à professionnel de santé",post:"À l'aube de ma retraite, je souhaite transmettre ma clinique de kinésithérapie et d'ostéopathie. Patientèle de 2 400 patients actifs.",url_profil:"https://linkedin.com",date_detect:new Date(Date.now()-3600000*96).toISOString()},
+  ]
+};
+
+loadData();
+</script>
+</body>
+</html>
